@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Yıldız Avcısı 64</title>
+  <link rel="stylesheet" href="/static/stil.css" />
+  <script defer src="/static/cizim.js"></script>
+  <script defer src="/static/oyun.js"></script>
+</head>
+<body>
+  <main class="sahne">
+    <canvas id="ekran" width="384" height="176"></canvas>
+
+    <!-- Üst Yüzen HUD -->
+    <header class="hud-ust" aria-label="Oyun Bilgileri">
+      <div class="hud-sol">
+        <span id="world" class="hud-world">AY IŞIĞI VADİSİ</span>
+        <div class="hud-baslik-satir">
+          <strong id="name" class="hud-name">Yıldız Avcısı 64</strong>
+          <span class="hud-nokta">·</span>
+          <span id="hero" class="hud-hero">Piko</span>
+        </div>
+      </div>
+
+      <div class="hud-orta">
+        <div class="hud-kapsul">
+          <span class="hud-ikon" aria-hidden="true">◆</span>
+          <span id="score">0 / 5</span>
+        </div>
+        <div class="hud-kapsul">
+          <span class="hud-ikon" aria-hidden="true">⛩</span>
+          <span id="gate">Geçit kilitli</span>
+        </div>
+      </div>
+
+      <div class="hud-sag">
+        <div class="hud-stat">
+          <span class="hud-etiket">BL</span>
+          <strong id="level-display">1</strong>
+        </div>
+        <div class="hud-stat">
+          <span id="lives-display" aria-label="Canlar">♥♥♥</span>
+        </div>
+        <div class="hud-stat">
+          <span class="hud-etiket">SKOR</span>
+          <strong id="score-display">0</strong>
+        </div>
+
+        <button type="button" id="open-scores-btn" class="hud-btn">
+          <span aria-hidden="true">▲</span> SKORLAR
+        </button>
+        <button type="button" id="reset" class="hud-btn hud-btn-ikon" title="Bölümü Sıfırla" aria-label="Sıfırla">
+          ↻
+        </button>
+      </div>
+    </header>
+
+    <!-- Dokunmatik / Mobil Kontroller -->
+    <nav class="mobil-kontroller" aria-label="Dokunmatik Kontroller">
+      <div class="mobil-yon">
+        <button type="button" class="touch-btn" data-key="ArrowLeft" aria-label="Sola Git">◀</button>
+        <button type="button" class="touch-btn" data-key="ArrowRight" aria-label="Sağa Git">▶</button>
+      </div>
+      <div class="mobil-aksiyon">
+        <button type="button" class="touch-btn touch-btn-zipla" data-key="Space" aria-label="Zıpla">ZIPLA</button>
+      </div>
+    </nav>
+
+    <!-- Alt Yüzen Tuş İpuçları -->
+    <footer class="hud-alt">
+      <div class="tus-ipuclari">
+        <span class="tus-kutu">←</span>
+        <span class="tus-kutu">→</span>
+        <span class="tus-yazi">Yürü</span>
+        <span class="hud-nokta">·</span>
+        <span class="tus-kutu tus-genis">Space</span>
+        <span class="tus-yazi">Zıpla</span>
+      </div>
+      <p id="hint" class="hud-hint">Bölüm 1: Tüm eşyaları topla ve sağdaki geçide ulaş.</p>
+    </footer>
+
+    <!-- Bölüm / Oyun Sonu Modalı -->
+    <section id="win" class="modal-kaplama" hidden role="dialog" aria-modal="true" aria-labelledby="win-title">
+      <div class="modal-kart">
+        <p id="win-kicker" class="modal-kicker">BÖLÜM TAMAMLANDI</p>
+        <h2 id="win-title" class="modal-baslik">Harika İş Çıkardın!</h2>
+        <p id="result" class="modal-aciklama">Tüm yıldızları topladın ve geçide ulaştın.</p>
+        <div class="modal-aksiyonlar">
+          <button type="button" id="again" class="btn-birincil">Sonraki Bölüm</button>
+          <button type="button" id="win-scores-btn" class="btn-ikincil">Skor Tablosu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top 10 Skor Tablosu Modalı -->
+    <section id="leaderboard-modal" class="modal-kaplama" hidden role="dialog" aria-modal="true" aria-labelledby="leaderboard-title">
+      <div class="modal-kart modal-kart-genis">
+        <div class="modal-ust">
+          <div>
+            <p class="modal-kicker">ONUR LİSTESİ</p>
+            <h2 id="leaderboard-title" class="modal-baslik">En İyi 10 Oyuncu</h2>
+          </div>
+          <button type="button" id="close-scores-btn" class="hud-btn hud-btn-ikon" aria-label="Kapat">✕</button>
+        </div>
+
+        <form id="score-form" class="skor-form">
+          <input
+            type="text"
+            id="player-name"
+            class="skor-input"
+            maxlength="16"
+            placeholder="Kahraman adını gir..."
+            autocomplete="off"
+            required
+          />
+          <button type="submit" id="save-score-btn" class="btn-birincil">Skoru Kaydet</button>
+        </form>
+        <p id="save-status" class="kayit-durumu" aria-live="polite"></p>
+
+        <ol id="leaderboard-list" class="skor-listesi"></ol>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
